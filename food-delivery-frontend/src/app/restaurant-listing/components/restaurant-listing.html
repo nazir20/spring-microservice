@@ -1,0 +1,96 @@
+<main class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero__eyebrow">Food delivery</p>
+    <h1 class="hero__title">Discover exceptional restaurants near you</h1>
+    <p class="hero__subtitle">
+      Order from the best local kitchens and have it delivered to your door.
+    </p>
+
+    <div class="hero__stats">
+      <div class="stat">
+        <span class="stat__value">{{ restaurantList.length }}</span>
+        <span class="stat__label">Restaurants</span>
+      </div>
+      <span class="stat__divider"></span>
+      <div class="stat">
+        <span class="stat__value">{{ cities.length }}</span>
+        <span class="stat__label">Cities</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cities -->
+  <section class="cities">
+    <span class="cities__label">Available in</span>
+    <ul class="cities__list">
+      @for (city of cities; track city.name) {
+        <li class="cities__item">
+          {{ city.name }}
+          <span class="cities__count">{{ city.count }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- Section heading -->
+  <div class="section-head">
+    <h2 class="section-head__title">All restaurants</h2>
+    <span class="section-head__line"></span>
+  </div>
+
+  <!-- Grid -->
+  <div class="restaurant-grid">
+    @for (restaurant of restaurantList; track restaurant.id; let i = $index) {
+      @let theme = getTheme(restaurant);
+
+      <article class="restaurant-card" [style.animation-delay]="i * 60 + 'ms'">
+
+        <div class="restaurant-image">
+          <span class="cuisine-pill">{{ theme.cuisine }}</span>
+
+          <span class="rating-badge">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            4.5
+          </span>
+
+          <span class="restaurant-icon">{{ theme.icon }}</span>
+        </div>
+
+        <div class="restaurant-details">
+          <h3 class="restaurant-name">{{ restaurant.name }}</h3>
+
+          <p class="restaurant-address">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            {{ restaurant.address }}
+          </p>
+
+          <p class="restaurant-description">{{ restaurant.description }}</p>
+
+          <div class="restaurant-meta">
+            <span>25-35 min</span>
+            <span class="meta-dot"></span>
+            <span>500+ reviews</span>
+          </div>
+
+          <button class="order-btn" (click)="onButtonClick(restaurant.id)">
+            Order now
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty">No restaurants found.</p>
+    }
+  </div>
+</main>

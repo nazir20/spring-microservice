@@ -1,0 +1,349 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #faf9f7;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #78716c;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover { color: #111827; }
+.back-link svg { transition: transform 0.2s ease; }
+.back-link:hover svg { transform: translateX(-3px); }
+
+/* ---------- Card ---------- */
+.summary {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #ece9e6;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.08);
+  animation: fade-up 0.5s ease both;
+}
+
+.summary__head {
+  padding: 40px 40px 36px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(201, 162, 77, 0.25), transparent 45%),
+    linear-gradient(135deg, #111827 0%, #1f2937 100%);
+}
+
+.summary__eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c9a24d;
+}
+
+.summary__title {
+  margin: 0 0 20px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.summary__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 0.8125rem;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.summary__chip svg { color: #c9a24d; }
+
+.summary__body { padding: 28px 40px 40px; }
+
+/* ---------- Items ---------- */
+.items-head,
+.item {
+  display: grid;
+  grid-template-columns: 1fr 60px 100px;
+  align-items: center;
+  gap: 16px;
+}
+
+.items-head {
+  padding-bottom: 12px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a8a29e;
+  border-bottom: 1px solid #ece9e6;
+}
+
+.items-head span:nth-child(2) { text-align: center; }
+.items-head span:last-child,
+.item__price { text-align: right; }
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  padding: 18px 0;
+  border-bottom: 1px dashed #e7e5e4;
+  opacity: 0;
+  animation: fade-up 0.5s ease forwards;
+}
+
+.item__info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item__name {
+  margin: 0 0 2px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.item__unit {
+  font-size: 0.75rem;
+  color: #a8a29e;
+}
+
+.item__qty {
+  justify-self: center;
+  min-width: 44px;
+  padding: 4px 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  color: #c9a24d;
+  background: #faf6ec;
+  border-radius: 999px;
+}
+
+.item__price {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* veg / non-veg marker */
+.veg {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #16a34a;
+  border-radius: 3px;
+}
+
+.veg::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.veg--non { border-color: #b91c1c; }
+.veg--non::after { background: #b91c1c; }
+
+/* ---------- Totals ---------- */
+.totals { margin: 24px 0 28px; }
+
+.totals__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.875rem;
+  color: #78716c;
+}
+
+.totals__row--grand {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid #ece9e6;
+}
+
+.totals__row--grand strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem;
+  color: #111827;
+}
+
+/* ---------- Button ---------- */
+.place-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 14px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #fff;
+  background: #111827;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.place-btn:hover:not(:disabled) {
+  background: #c9a24d;
+  color: #111827;
+  transform: translateY(-2px);
+}
+
+.place-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.place-btn svg { transition: transform 0.2s ease; }
+.place-btn:hover:not(:disabled) svg { transform: translateX(4px); }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Dialog ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(6px);
+  animation: fade-in 0.25s ease;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 32px 32px;
+  text-align: center;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+  animation: pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dialog__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #d9b968, #c9a24d);
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(201, 162, 77, 0.45);
+}
+
+.dialog__title {
+  margin: 0 0 8px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.dialog__text {
+  margin: 0 0 28px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #78716c;
+}
+
+.dialog__btn {
+  width: 100%;
+  padding: 13px 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+  background: #111827;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dialog__btn:hover {
+  background: #c9a24d;
+  color: #111827;
+}
+
+button:focus-visible {
+  outline: 2px solid #c9a24d;
+  outline-offset: 2px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Responsive & accessibility ---------- */
+@media (max-width: 560px) {
+  .summary__head { padding: 28px 24px; }
+  .summary__body { padding: 20px 24px 28px; }
+  .items-head,
+  .item { grid-template-columns: 1fr 48px 80px; gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary, .item, .overlay, .dialog { animation: none; opacity: 1; }
+}

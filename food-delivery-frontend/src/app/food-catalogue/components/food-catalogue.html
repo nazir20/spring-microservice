@@ -1,0 +1,122 @@
+<main class="page">
+
+  <a class="back-link" routerLink="/">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+         stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M11 6l-6 6 6 6"/>
+    </svg>
+    All restaurants
+  </a>
+
+  @if (loading) {
+    <p class="state">Loading menu…</p>
+  } @else if (errorMessage) {
+    <div class="state">
+      <p>{{ errorMessage }}</p>
+      <button class="retry-btn" (click)="loadMenu()">Try again</button>
+    </div>
+  } @else if (foodItemResponse) {
+    @let restaurant = foodItemResponse.restaurant;
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="hero__eyebrow">{{ restaurant.description }}</p>
+      <h1 class="hero__title">{{ restaurant.name }}</h1>
+
+      <div class="hero__meta">
+        <span class="hero__chip">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          {{ restaurant.address }}
+        </span>
+        <span class="hero__chip">{{ foodItemResponse.foodItemsList.length }} dishes</span>
+        <span class="hero__chip">25-35 min</span>
+      </div>
+    </section>
+
+    <div class="layout">
+
+      <!-- Menu -->
+      <section>
+        <div class="section-head">
+          <h2 class="section-head__title">Menu</h2>
+          <span class="section-head__line"></span>
+        </div>
+
+        <div class="dish-list">
+          @for (food of foodItemResponse.foodItemsList; track food.id; let i = $index) {
+            @let qty = getQty(food);
+
+            <article class="dish" [style.animation-delay]="i * 60 + 'ms'">
+              <div class="dish__info">
+                <div class="dish__top">
+                  <span class="veg" [class.veg--non]="!food.isVeg"
+                        [attr.aria-label]="food.isVeg ? 'Vegetarian' : 'Non-vegetarian'"></span>
+                  <h3 class="dish__name">{{ food.itemName }}</h3>
+                </div>
+                <p class="dish__desc">{{ food.itemDescription }}</p>
+                <span class="dish__price">{{ food.price | currency:'EUR' }}</span>
+              </div>
+
+              <div class="dish__action">
+                @if (food.quantity === 0) {
+                  <span class="sold-out">Sold out</span>
+                } @else if (qty === 0) {
+                  <button class="add-btn" (click)="increment(food)">Add</button>
+                } @else {
+                  <div class="stepper">
+                    <button (click)="decrement(food)" aria-label="Remove one">−</button>
+                    <span class="stepper__qty">{{ qty }}</span>
+                    <button (click)="increment(food)" [disabled]="qty >= food.quantity"
+                            aria-label="Add one">+</button>
+                  </div>
+                }
+              </div>
+            </article>
+          } @empty {
+            <p class="state">No dishes available.</p>
+          }
+        </div>
+      </section>
+
+      <!-- Cart -->
+      <aside class="cart">
+        <h2 class="cart__title">
+          Your order
+          <span class="cart__count">{{ totalItems }}</span>
+        </h2>
+
+        @if (totalItems === 0) {
+          <p class="cart__empty">Your cart is empty. Add dishes from the menu.</p>
+        } @else {
+          <ul class="cart__list">
+            @for (item of cartItems; track item.id) {
+              <li class="cart__row">
+                <span class="cart__qty">{{ item.quantity }}×</span>
+                <span class="cart__name">{{ item.itemName }}</span>
+                <span class="cart__price">{{ item.price * item.quantity | currency:'EUR' }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="cart__total">
+            <span>Total</span>
+            <strong>{{ totalPrice | currency:'EUR' }}</strong>
+          </div>
+        }
+
+        <button class="checkout-btn" [disabled]="totalItems === 0" (click)="onCheckOut()">
+          Checkout
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </aside>
+
+    </div>
+  }
+</main>
