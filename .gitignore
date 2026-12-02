@@ -3,3 +3,7 @@
 *.iws
 *.iml
 *.ipr
+
+# Kubernetes deployment files
+configmap.yml
+secret.yml
